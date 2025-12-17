@@ -6,10 +6,10 @@ import {
   Link,
 } from "react-router-dom";
 import { AuthProvider, useAuth } from "./AuthContext";
-import Register from './pages/Register';
+import Register from "./pages/Register";
 import { useState } from "react";
 
-// --- Page Components ---
+/* ---------------- LOGIN PAGE ---------------- */
 const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,6 +36,7 @@ const LoginPage = () => {
   );
 };
 
+/* ---------------- DASHBOARD ---------------- */
 const Dashboard = () => {
   const { logout } = useAuth();
   return (
@@ -49,22 +50,22 @@ const Dashboard = () => {
   );
 };
 
-// --- Security Wrappers ---
+/* ---------------- PROTECTED ROUTE ---------------- */
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
+
   if (loading) return <div>Loading...</div>;
-  return user ? children : <Navigate to="/login" />;
+  return user ? children : <Navigate to="/login" replace />;
 };
 
-// --- App Entry ---
+/* ---------------- APP ENTRY ---------------- */
 export default function App() {
   return (
-    <AuthProvider>
-      <Router>
+    <Router>
+      <AuthProvider>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<Register />} />{" "}
-          {/* Add this line */}
+          <Route path="/register" element={<Register />} />
           <Route
             path="/dashboard"
             element={
@@ -73,9 +74,9 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="*" element={<Navigate to="/dashboard" />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
-      </Router>
-    </AuthProvider>
+      </AuthProvider>
+    </Router>
   );
 }
